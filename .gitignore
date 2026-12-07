@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+output/
+.env
+*.sqlite
+.DS_Store
+demo_artifacts/

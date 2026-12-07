@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+jinja2
+httpx
+python-multipart
+pillow
+reportlab
+apscheduler
+pydantic
+pydantic-settings
+pytest

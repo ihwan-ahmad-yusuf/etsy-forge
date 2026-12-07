@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}New batch · etsy-forge{% endblock %}
+{% block content %}
+<h1>New batch</h1>
+<div class="callout">One batch = one generation run: pick the product kind, theme,
+quantity and price. The pipeline generates each product, builds the PDF,
+validates it, renders preview images, then waits for your review before
+listing on Etsy.</div>
+<form method="post" action="/batches/new">
+  <div class="form-grid">
+    <div>
+      <label>Label</label>
+      <input name="label" required placeholder="March minimal planners #1" value="">
+    </div>
+    <div>
+      <label>Product kind</label>
+      <select name="kind">
+        {% for k in kinds %}<option value="{{ k }}">{{ k }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label>Theme</label>
+      <select name="theme">
+        {% for t in themes %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label>Quantity</label>
+      <input type="number" name="quantity" min="1" max="50" value="3" required>
+    </div>
+    <div>
+      <label>Price (USD)</label>
+      <input type="number" name="price_usd" step="0.01" min="0.99" max="49" value="2.99" required>
+    </div>
+    <div>
+      <label>Publish mode</label>
+      <select name="publish_mode">
+        <option value="draft">draft (Etsy draft listing — review in Shop Manager)</option>
+        <option value="live">live (publish immediately after review)</option>
+      </select>
+    </div>
+  </div>
+  <p style="margin-top:1rem"><button class="btn" type="submit">Generate batch</button>
+  <span class="muted">— generation runs immediately, then awaits review.</span></p>
+</form>
+{% endblock %}

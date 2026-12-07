@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Analytics · etsy-forge{% endblock %}
+{% block content %}
+<h1>Analytics & profitability</h1>
+<div class="cards">
+  <div class="card"><div class="n">{{ report.totals.listings }}</div><div class="l">Listings</div></div>
+  <div class="card"><div class="n">{{ report.totals.sales }}</div><div class="l">Sales</div></div>
+  <div class="card"><div class="n">${{ report.totals.revenue }}</div><div class="l">Revenue</div></div>
+  <div class="card"><div class="n">${{ report.totals.fees }}</div><div class="l">Etsy fees</div></div>
+  <div class="card"><div class="n">${{ report.totals.profit }}</div><div class="l">Profit</div></div>
+  <div class="card"><div class="n">{{ report.totals.margin }}%</div><div class="l">Margin</div></div>
+</div>
+<h2>Per listing</h2>
+{% if report.listings %}
+<table>
+  <tr><th>Listing</th><th>State</th><th>Price</th><th>Views</th><th>Favs</th>
+      <th>Sold</th><th>Revenue</th><th>Fees</th><th>Profit</th></tr>
+  {% for l in report.listings %}
+  <tr>
+    <td title="{{ l.title }}">{{ l.title[:44] }} <span class="muted">#{{ l.listing_id }}</span></td>
+    <td><span class="pill {% if l.state == 'active' %}ok{% else %}neutral{% endif %}">{{ l.state }}</span></td>
+    <td>${{ '%.2f'|format(l.price) }}</td>
+    <td>{{ l.views }}</td>
+    <td>{{ l.favorites }}</td>
+    <td>{{ l.sold }}</td>
+    <td>${{ '%.2f'|format(l.revenue) }}</td>
+    <td>${{ '%.2f'|format(l.fees) }}</td>
+    <td><b>${{ '%.2f'|format(l.profit) }}</b></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<div class="callout">No Etsy listings yet — publish a batch first.</div>
+{% endif %}
+<p class="muted">Fees model: Etsy transaction 6.5% + payment processing ~3%.
+Digital products have no production or shipping cost.</p>
+{% endblock %}

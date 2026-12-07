@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Audit trail · etsy-forge{% endblock %}
+{% block content %}
+<h1>Audit trail</h1>
+<div class="callout">Every action by the system or a human is recorded here —
+the trail you show Etsy if questions ever come up about how listings were produced.</div>
+<table>
+  <tr><th>#</th><th>When</th><th>Actor</th><th>Action</th><th>Batch</th><th>Item</th><th>Detail</th></tr>
+  {% for e in events %}
+  <tr>
+    <td>{{ e.id }}</td>
+    <td class="muted">{{ e.created_at.strftime('%Y-%m-%d %H:%M') if e.created_at.strftime else e.created_at }}</td>
+    <td><code>{{ e.actor }}</code></td>
+    <td>{{ e.action }}</td>
+    <td>{{ e.batch_id }}</td>
+    <td>{{ e.item_id or '—' }}</td>
+    <td>{{ e.detail[:90] }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="muted">No events yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

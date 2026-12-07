@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}etsy-forge{% endblock %}</title>
+<style>
+  :root { --fg:#1d3557; --muted:#5f6c7b; --border:#d9e2ec; --surface:#f5f8fa;
+          --accent:#e76f51; --success:#2a9d8f; --error:#d62828; }
+  * { box-sizing:border-box; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,sans-serif; margin:0;
+         color:var(--fg); background:#fff; }
+  nav { background:var(--fg); padding:0.65rem 1.2rem; display:flex; gap:1.4rem;
+        align-items:center; }
+  nav a { color:#fff; text-decoration:none; font-weight:600; font-size:0.95rem; }
+  nav .brand { font-size:1.15rem; letter-spacing:0.5px; }
+  nav .spacer { flex:1; }
+  nav .mode { color:#ffd166; font-size:0.8rem; }
+  main { max-width:1080px; margin:1.6rem auto; padding:0 1rem; }
+  h1 { font-size:1.5rem; margin:0 0 1rem; }
+  h2 { font-size:1.1rem; color:var(--muted); margin:1.6rem 0 0.6rem; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+           gap:0.8rem; margin-bottom:1.4rem; }
+  .card { border:1px solid var(--border); border-radius:10px; padding:0.9rem 1rem; }
+  .card .n { font-size:1.7rem; font-weight:700; }
+  .card .l { color:var(--muted); font-size:0.8rem; text-transform:uppercase;
+             letter-spacing:0.4px; }
+  table { border-collapse:collapse; width:100%; font-size:0.92rem; }
+  th, td { text-align:left; padding:0.5rem 0.6rem; border-bottom:1px solid var(--border); }
+  th { color:var(--muted); font-size:0.8rem; text-transform:uppercase; }
+  .pill { display:inline-block; padding:0.12rem 0.6rem; border-radius:999px;
+          font-size:0.75rem; font-weight:600; }
+  .pill.ok { background:#e0f2f1; color:var(--success); }
+  .pill.warn { background:#fff3e0; color:#b36b00; }
+  .pill.bad { background:#fdecea; color:var(--error); }
+  .pill.neutral { background:var(--surface); color:var(--muted); }
+  a.btn, button.btn, .btn { display:inline-block; padding:0.45rem 0.9rem;
+      border-radius:8px; border:1px solid var(--fg); background:var(--fg); color:#fff;
+      text-decoration:none; font-weight:600; font-size:0.9rem; cursor:pointer; }
+  .btn.ghost { background:#fff; color:var(--fg); }
+  .btn.danger { background:var(--error); border-color:var(--error); }
+  .btn.small { padding:0.25rem 0.6rem; font-size:0.8rem; }
+  form.inline { display:inline; }
+  input, select { padding:0.45rem; border:1px solid var(--border); border-radius:8px;
+                  font-size:0.95rem; }
+  label { display:block; font-size:0.85rem; color:var(--muted); margin:0.6rem 0 0.2rem; }
+  .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:0 1.4rem; }
+  .callout { background:var(--surface); border:1px solid var(--border);
+             border-radius:10px; padding:0.9rem 1rem; margin:1rem 0; }
+  .muted { color:var(--muted); }
+  img.preview { max-width:120px; border:1px solid var(--border); border-radius:6px; }
+  code { background:var(--surface); padding:0.1rem 0.3rem; border-radius:4px;
+         font-size:0.85em; }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/">etsy-forge</a>
+  <a href="/batches/new">New batch</a>
+  <a href="/analytics">Analytics</a>
+  <a href="/audit">Audit trail</a>
+  <span class="spacer"></span>
+  <span class="mode">Etsy mode: {{ mode if mode is defined else 'sandbox' }}</span>
+</nav>
+<main>
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

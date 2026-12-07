@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Batch {{ batch.id }} · etsy-forge{% endblock %}
+{% block content %}
+<h1>{{ batch.label }} <span class="pill neutral">batch #{{ batch.id }}</span></h1>
+<div class="callout">
+  {{ batch.kind.value }} · theme <b>{{ batch.theme }}</b> · {{ batch.quantity }} × ${{ '%.2f'|format(batch.price_usd) }} ·
+  mode <b>{{ batch.publish_mode.value }}</b> · status
+  <span class="pill {% if batch.status.value == 'published' %}ok{% elif batch.status.value in ('failed','partial') %}bad{% elif batch.status.value == 'await_review' %}warn{% else %}neutral{% endif %}">{{ batch.status.value }}</span>
+</div>
+
+{% if review.pending %}
+<div class="callout" style="border-color:var(--accent)">
+  <b>{{ review.pending }}</b> product(s) awaiting your review — Etsy policy requires a
+  human decision before listing. Approve to continue to Etsy.
+</div>
+{% endif %}
+
+{% if review.pending %}
+<form method="post" action="/batch/{{ batch.id }}/publish" class="inline"
+      style="margin-bottom:1rem">
+  <button class="btn" type="submit">Publish approved → Etsy</button>
+</form>
+{% elif batch.status == 'await_review' %}
+<form method="post" action="/batch/{{ batch.id }}/publish" class="inline" style="margin-bottom:1rem">
+  <button class="btn" type="submit">List all on Etsy</button>
+</form>
+{% endif %}
+
+<h2>Products</h2>
+<table>
+  <tr>
+    <th>#</th><th>Name</th><th>Pages</th><th>Etsy title</th><th>Tags</th>
+    <th>Status</th><th>Listing</th><th>Review</th><th>Preview</th>
+  </tr>
+  {% for i in items %}
+  <tr>
+    <td>{{ i.id }}</td>
+    <td>{{ i.name }}</td>
+    <td>{{ i.pages or '—' }}</td>
+    <td title="{{ i.description or '' }}">{{ (i.title or '—')[:52] }}</td>
+    <td class="muted">{{ i.tags|length }}</td>
+    <td>
+      <span class="pill {% if i.status in ('validated','listed','published') %}ok{% elif i.status in ('failed','validation_failed') %}bad{% elif i.status == 'skipped' %}warn{% else %}neutral{% endif %}">
+        {{ i.status.value }}</span>
+      {% if i.error %}<div class="muted" style="font-size:0.75rem">{{ i.error[:80] }}</div>{% endif %}
+    </td>
+    <td>{{ i.etsy_listing_id or '—' }}</td>
+    <td>
+      {% if i.status == 'validated' %}
+      <form method="post" action="/item/{{ i.id }}/review" class="inline">
+        <input type="hidden" name="approve" value="true">
+        <button class="btn small" type="submit">✔</button>
+      </form>
+      <form method="post" action="/item/{{ i.id }}/review" class="inline">
+        <input type="hidden" name="approve" value="false">
+        <button class="btn small danger" type="submit">✖</button>
+      </form>
+      {% else %}<span class="muted">—</span>{% endif %}
+    </td>
+    <td>
+      {% if i.preview_path %}
+      <a href="/batch/{{ batch.id }}/preview/{{ i.id }}" target="_blank"><img class="preview" src="/batch/{{ batch.id }}/preview/{{ i.id }}" alt="preview"></a>
+      {% else %}<span class="muted">—</span>{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

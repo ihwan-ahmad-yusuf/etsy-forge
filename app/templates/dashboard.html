@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · etsy-forge{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="cards">
+  <div class="card"><div class="n">{{ stats.batches }}</div><div class="l">Batches</div></div>
+  <div class="card"><div class="n">{{ stats.products }}</div><div class="l">Products</div></div>
+  <div class="card"><div class="n">{{ stats.validated }}</div><div class="l">Validated</div></div>
+  <div class="card"><div class="n">{{ stats.awaiting_review }}</div><div class="l">Awaiting review</div></div>
+  <div class="card"><div class="n">{{ stats.listed }}</div><div class="l">Etsy drafts</div></div>
+  <div class="card"><div class="n">{{ stats.published }}</div><div class="l">Live</div></div>
+  <div class="card"><div class="n">{{ stats.failed }}</div><div class="l">Failed</div></div>
+</div>
+<p><a class="btn" href="/batches/new">+ New batch</a></p>
+<h2>Batches</h2>
+{% if batches %}
+<table>
+  <tr><th>ID</th><th>Label</th><th>Kind</th><th>Theme</th><th>Qty</th><th>Mode</th><th>Status</th><th></th></tr>
+  {% for b in batches %}
+  <tr>
+    <td>{{ b.id }}</td>
+    <td>{{ b.label }}</td>
+    <td>{{ b.kind.value }}</td>
+    <td>{{ b.theme }}</td>
+    <td>{{ b.quantity }}</td>
+    <td>{{ b.publish_mode.value }}</td>
+    <td><span class="pill {% if b.status.value == 'published' %}ok{% elif b.status.value in ('failed','partial') %}bad{% elif b.status.value == 'await_review' %}warn{% else %}neutral{% endif %}">{{ b.status.value }}</span></td>
+    <td><a class="btn small ghost" href="/batch/{{ b.id }}">open</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<div class="callout">No batches yet. <a href="/batches/new">Create the first one</a> —
+ the scheduler also picks up <code>pending</code> batches automatically.</div>
+{% endif %}
+{% endblock %}
